@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PingPin Asks...</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            background-color: #fafafa; 
+            text-align: center; 
+            padding: 24px; 
+        }
+        .box { 
+            background: #ffffff; 
+            padding: 40px 30px; 
+            border-radius: 24px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06); 
+            max-width: 400px; 
+            width: 100%;
+            border: 1px solid #eaeaea;
+            box-sizing: border-box;
+        }
+        .category {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #8e8e93;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        h1 { 
+            font-size: 1.5rem; 
+            color: #1a1a1a; 
+            line-height: 1.5; 
+            margin: 0;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div id="category" class="category">Loading...</div>
+        <h1 id="question">...</h1>
+    </div>
+
+    <script>
+        const database = [
+            // ==========================================
+            // 🌶️ SPICY / JUICY (1-40)
+            // ==========================================
+            { category: "🌶️ Spicy", text: "Sino ang huling sinearch mo sa Instagram/TikTok at bakit?" },
+            { category: "🌶️ Spicy", text: "Kung magiging legal ang krimen sa loob ng isang oras, anong gagawin mo?" },
+            { category: "🌶️ Spicy", text: "Sino sa mga kasama mo ngayon ang may pinakamagandang porma?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinakamalalang text na maling tao ang nasend-an mo?" },
+            { category: "🌶️ Spicy", text: "Naranasan mo na bang magpanggap na may emergency para lang makatakas sa isang date?" },
+            { category: "🌶️ Spicy", text: "Sino ang 'the one that got away' (TOTGA) mo?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinakamasaklap na rason kung bakit ka nakipag-break?" },
+            { category: "🌶️ Spicy", text: "Kung may pagkakataon kang makipagbalikan sa ex mo ngayon, gagawin mo ba?" },
+            { category: "🌶️ Spicy", text: "Sino ang pinaka-crush mo sa office o school na lihim mo lang sinusubaybayan?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinakamalaking white lie na sinabi mo sa kasalukuyan mong partner?" },
+            { category: "🌶️ Spicy", text: "May kaibigan ka ba rito na lihim mong pinagseselosan?" },
+            { category: "🌶️ Spicy", text: "Kung papipiliin ka sa pera o sa taong mahal mo ngayon, alin ang pipiliin mo?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinaka-wild na nagawa mo noong lasing ka?" },
+            { category: "🌶️ Spicy", text: "Naka-maranasan mo na bang ma-crush back ng taong may jowa na?" },
+            { category: "🌶️ Spicy", text: "Sino ang pinakahuling dinelete mo sa convo list mo para walang makabasa?" },
+            { category: "🌶️ Spicy", text: "Kung bibigyan ka ng isang milyon para mang-agaw ng jowa, sino ang aagawan mo?" },
+            { category: "🌶️ Spicy", text: "Ano ang rating mo sa huling ex mo mula 1 hanggang 10?" },
+            { category: "🌶️ Spicy", text: "Sino ang taong huling nagpaiyak sa'yo nang palihim?" },
+            { category: "🌶️ Spicy", text: "Naranasan mo na bang i-stalk ang ex ng bago mong crush?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinaka-awkward na tagpo kung saan nahuli ka ng parents mo?" },
+            { category: "🌶️ Spicy", text: "Sino rito ang sa tingin mo ay may pinakamagandang labi?" },
+            { category: "🌶️ Spicy", text: "Kung bibigyan ka ng tsansa, sino ang gusto mong makasama sa isang island nang dalawa lang kayo?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinakamatagal mong naging secret crush?" },
+            { category: "🌶️ Spicy", text: "Naranasan mo na bang mag-send ng maling reaction emoji sa seryosong post ng ex mo?" },
+            { category: "🌶️ Spicy", text: "Sino ang taong huling pinangarap mong makatuluyan mo?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinakamalaking turn-off sa'yo pagdating sa unang date?" },
+            { category: "🌶️ Spicy", text: "May kaibigan ka ba rito na nakaka-text mo pa kahit hatinggabi na?" },
+            { category: "🌶️ Spicy", text: "Kung may isang sikreto ka na mabubunyag ngayon, anong aspeto ng buhay mo ito?" },
+            { category: "🌶️ Spicy", text: "Sino sa mga naging partner mo ang pinakamahirap kalimutan?" },
+            { category: "🌶️ Spicy", text: "Naranasan mo na bang mag-stay sa isang toxic relationship dahil lang sa physical attraction?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinaka-daring na suot na sinubukan mo pero hindi mo nilabas ng bahay?" },
+            { category: "🌶️ Spicy", text: "Sino ang taong gusto mong i-unfollow ngayon kung hindi lang kayo magkakilala sa totoong buhay?" },
+            { category: "🌶️ Spicy", text: "Naranasan mo na bang ma-fall sa best friend mo?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinakamalalang hinala mo sa kasama mo ngayon na napatunayang tama?" },
+            { category: "🌶️ Spicy", text: "Kung bibigyan ka ng pagkakataong baguhin ang status mo ngayon, ano ang pipiliin mo?" },
+            { category: "🌶️ Spicy", text: "Sino rito ang sa tingin mo ay pinakamahilig mag-flirt sa social media?" },
+            { category: "🌶️ Spicy", text: "Ano ang pinaka-grabe mong ginawa para lang mapansin ng crush mo?" },
+            { category: "🌶️ Spicy", text: "May ex ka ba na sinusubaybayan mo pa rin ang buhay gamit ang dummy account?" },
+            { category: "🌶️ Spicy", text: "Sino ang taong huling nagparamdam sa'yo na hindi ka sapat?" },
+            { category: "🌶️ Spicy", text: "Kung makaka-date mo ang isang sikat na personalidad, sino ito at saan kayo pupunta?" },
+
+            // ==========================================
+            // 💼 FORMAL / ICEBREAKERS (41-80)
+            // ==========================================
+            { category: "💼 Formal", text: "Ano ang pinakamalaking aral na natutunan mo sa iyong nakaraang trabaho o proyekto?" },
+            { category: "💼 Formal", text: "Paano mo hinaharap ang mga constructive criticism mula sa iyong mga superior?" },
+            { category: "💼 Formal", text: "Ano ang iyong pangunahing diskarte upang mapanatili ang work-life balance?" },
+            { category: "💼 Formal", text: "Sino ang itinuturing mong pinakadakilang mentor sa iyong karera?" },
+            { category: "💼 Formal", text: "Ano ang pinakamahalagang katangian na hinahanap mo sa isang pinuno o leader?" },
+            { category: "💼 Formal", text: "Paano mo nireresolba ang hindi pagkakaunawaan sa loob ng isang koponan?" },
+            { category: "💼 Formal", text: "Ano ang pinakamalaking hamon na nalampasan mo sa iyong propesyonal na buhay?" },
+            { category: "💼 Formal", text: "Sa iyong palagay, ano ang pinakamahalagang skill na dapat matutunan ng lahat sa kasalukuyan?" },
+            { category: "💼 Formal", text: "Paano mo pinaghahandaan ang isang mahalagang pagpupulong o presentasyon?" },
+            { category: "💼 Formal", text: "Ano ang iyong pananaw sa patuloy na digitalization ng mga industriya sa bansa?" },
+            { category: "💼 Formal", text: "Paano mo hina-handle ang matinding pressure o deadlines sa trabaho?" },
+            { category: "💼 Formal", text: "Ano ang iyong pinakamalaking layunin o milestone para sa susunod na limang taon?" },
+            { category: "💼 Formal", text: "Paano mo sinisiguro na epektibo ang komunikasyon sa iyong mga kasamahan?" },
+            { category: "💼 Formal", text: "Ano ang pinakamagandang payo ukol sa pananalapi o investment na natanggap mo?" },
+            { category: "💼 Formal", text: "Paano mo tinutulungan ang mga bagong miyembro ng koponan na makibagay sa kultura ng opisina?" },
+            { category: "💼 Formal", text: "Ano ang pinaka-rewarding na bahagi ng iyong kasalukuyang propesyon?" },
+            { category: "💼 Formal", text: "Paano mo pinipili ang mga proyektong paglalaanan mo ng iyong oras at lakas?" },
+            { category: "💼 Formal", text: "Ano ang kahulugan ng tunay na tagumpay para sa'yo sa aspeto ng karera?" },
+            { category: "💼 Formal", text: "Paano mo pinapanatili ang motibasyon sa mga araw na paulit-ulit ang gawain?" },
+            { category: "💼 Formal", text: "Ano ang iyong pananaw sa kahalagahan ng networking sa pag-unlad ng negosyo o karera?" },
+            { category: "💼 Formal", text: "Anong ugali sa trabaho ang pinaka-hinahangaan mo sa iyong mga kasamahan?" },
+            { category: "💼 Formal", text: "Paano mo binabalanse ang pansariling opinyon sa mga opisyal na desisyon ng management?" },
+            { category: "💼 Formal", text: "Ano ang iyong personal na pilosopiya pagdating sa pamumuno o management?" },
+            { category: "💼 Formal", text: "Paano mo tinutugunan ang mga pagkakamali sa trabaho upang hindi ito maulit?" },
+            { category: "💼 Formal", text: "Ano ang pinakamagandang networking event o seminar na nadaluhan mo kamakailan?" },
+            { category: "💼 Formal", text: "Paano mo pinangangasiwaan ang iyong oras kapag sabay-sabay ang mga urgent na gawain?" },
+            { category: "💼 Formal", text: "Ano ang pananaw mo sa remote work o flexible working arrangements?" },
+            { category: "💼 Formal", text: "Paano mo pinapanatili ang propesyonalismo sa kabila ng mga personal na problema?" },
+            { category: "💼 Formal", text: "Ano ang isang industriya o larangan na nais mo pang galugarin sa hinaharap?" },
+            { category: "💼 Formal", text: "Paano mo sinusukat ang paglago ng iyong sariling kakayahan taon-taon?" },
+            { category: "💼 Formal", text: "Ano ang pinakamalaking sakripisyo na nagawa mo para sa iyong karera?" },
+            { category: "💼 Formal", text: "Paano mo hinihikayat ang pagiging malikhain o creative sa iyong mga ginagawa?" },
+            { category: "💼 Formal", text: "Ano ang iyong diskarte sa pagbuo ng pangmatagalang relasyon sa mga kliyente?" },
+            { category: "💼 Formal", text: "Paano mo tinatanggap ang mga pagbabago sa estruktura ng isang organisasyon?" },
+            { category: "💼 Formal", text: "Ano ang pinakamahalagang libro o artikulo na nagpabago ng iyong pananaw sa trabaho?" },
+            { category: "💼 Formal", text: "Paano mo pinangangasiwaan ang mga sitwasyon kung saan kulang ang resources ngunit mataas ang expectations?" },
+            { category: "💼 Formal", text: "Ano ang pinakapaborito mong aspeto ng teamwork?" },
+            { category: "💼 Formal", text: "Paano mo tinutulungan ang iyong sarili na makasabay sa mga makabagong trend sa iyong industriya?" },
+            { category: "💼 Formal", text: "Ano ang pinakamahalagang katangiang dapat taglayin ng isang makabagong propesyonal?" },
+            { category: "💼 Formal", text: "Paano mo gustong maalala ng iyong mga katrabaho kapag lumipat ka na ng ibang kumpanya?" },
+
+            // ==========================================
+            // 😂 FUNNY / CRAZY (81-120)
+            // ==========================================
+            { category: "😂 Funny", text: "Kung magiging hayop ka base sa ugali mo kapag bagong gising, anong hayop ka?" },
+            { category: "😂 Funny", text: "Ano ang pinaka-kakaibang kumbinasyon ng pagkain na paborito mo?" },
+            { category: "😂 Funny", text: "Kung may superpower ka pero gumagana lang tuwing natutulog ka, anong pipiliin mo?" },
+            { category: "😂 Funny", text: "Ano ang pinakamalalang fashion trend na sinunod mo noon pero pinagsisisihan mo na ngayon?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang kumaway sa taong hindi naman pala ikaw ang kinawayan?" },
+            { category: "😂 Funny", text: "Ano ang pinakamahabang oras na ginugol mo sa banyo habang nagse-cellphone lang?" },
+            { category: "😂 Funny", text: "Kung bibigyan ka ng isang milyong piso para hindi maligo ng isang buwan, kakayanin mo ba?" },
+            { category: "😂 Funny", text: "Ano ang pinaka-nakakahiyang kanta na kabisadong-kabisado mo ang lyrics?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang madapa sa pampublikong lugar tapos nagpanggap ka na lang na nag-i-stretching?" },
+            { category: "😂 Funny", text: "Kung magiging multo ka, sino ang una mong mumultuhin para lang mamerwisyo?" },
+            { category: "😂 Funny", text: "Ano ang pinaka-kakaibang panaginip na natatandaan mo pa rin hanggang ngayon?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang pumasok sa maling kotse o sumakay sa maling tricycle?" },
+            { category: "😂 Funny", text: "Kung ang buhay mo ay isang pelikula, anong nakakatawang pamagat ang ibibigay mo rito?" },
+            { category: "😂 Funny", text: "Ano ang pinakawalang-kwentang bagay na binili mo dahil lang sa udyok ng sale?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang magpanggap na tulog sa jeep o bus para hindi magpaupo ng matanda?" },
+            { category: "😂 Funny", text: "Kung may isang pagkain na pwede mong kainin habambuhay nang hindi tumataba, ano ito?" },
+            { category: "😂 Funny", text: "Ano ang pinaka-kakaibang palayaw na itinawag sa'yo noong bata ka?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang ma-lock sa labas ng sarili mong bahay habang naka-pambahay lang?" },
+            { category: "😂 Funny", text: "Kung pwede mong palitan ang tunog ng utot mo ng isang sound effect, anong tunog ito?" },
+            { category: "😂 Funny", text: "Ano ang pinakamalaking kasinungalingan na sinabi mo sa iyong mga magulang noong high school ka?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang makatulog habang nasa gitna ng isang seryosong klase o meeting?" },
+            { category: "😂 Funny", text: "Kung papipiliin ka: laging may maliliit na bato sa sapatos mo o laging basa ang medyas mo?" },
+            { category: "😂 Funny", text: "Ano ang pinaka-epic fail mong karanasan habang nagluluto?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang mapagkamalang buntis o mapagkamalang staff ng isang mall?" },
+            { category: "😂 Funny", text: "Kung magiging fictional character ka, sino ang pinaka-kalahi mo sa katangahan?" },
+            { category: "😂 Funny", text: "Ano ang pinaka-kakaibang bagay na kinatatakutan mo na pinagtatawanan ng iba?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang tumawa nang malakas sa gitna ng seryosong sitwasyon dahil sa naalala mong meme?" },
+            { category: "😂 Funny", text: "Kung bibigyan ka ng pagkakataong maging kakaibang flavor ng ice cream, anong flavor ka?" },
+            { category: "😂 Funny", text: "Ano ang pinakamalalang palusot na ginamit mo para lang mag-absent sa school o work?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang maiwan ng biyahe dahil natagalan ka sa pagpili ng OOTD mo?" },
+            { category: "😂 Funny", text: "Kung may sensor ang katawan mo na tumutunog kapag nagsisinungaling ka, gaano ka kadalas tutunog sa isang araw?" },
+            { category: "😂 Funny", text: "Ano ang pinaka-nakakatawang pickup line na sinubukan mong gamitin sa totoong buhay?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang maghanap ng salamin o cellphone habang hawak-hawak mo naman pala ito?" },
+            { category: "😂 Funny", text: "Kung bibigyan ka ng pet na pwedeng magsalita, anong hayop ito at ano ang una nitong sasabihin sa'yo?" },
+            { category: "😂 Funny", text: "Ano ang pinaka-kakaibang habit mo kapag nag-iisa ka sa kwarto?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang magpadala ng message sa maling group chat na tungkol sa isang tao sa group chat na 'yun?" },
+            { category: "😂 Funny", text: "Kung magkakaroon ka ng theme song na tutunog tuwing papasok ka ng pinto, anong kanta ito?" },
+            { category: "😂 Funny", text: "Ano ang pinakawalang-kwentang talent na meron ka na ipinagmamalaki mo pa rin?" },
+            { category: "😂 Funny", text: "Naranasan mo na bang mapunitan ng pantalon sa pampublikong lugar habang naglalakad?" },
+            { category: "😂 Funny", text: "Kung ikukumpara mo ang mukha mo sa isang prutas, anong prutas ka at bakit?" },
+
+            // ==========================================
+            // ⚡ DARING / CHALLENGES (121-160)
+            // ==========================================
+            { category: "⚡ Daring", text: "Ipakita ang pinakahuling photo sa iyong gallery sa taong nasa kanan mo ngayon." },
+            { category: "⚡ Daring", text: "Tumawag sa isang random na contact at sabihing 'I love you' sabay baba ng telepono." },
+            { category: "⚡ Daring", text: "Hayaan ang katabi mo na mag-post ng kahit anong status sa iyong Facebook o Twitter profile." },
+            { category: "⚡ Daring", text: "Mag-send ng voice message sa iyong crush habang kumakanta ng isang linya ng love song." },
+            { category: "⚡ Daring", text: "Kumanta ng pambansang awit sa istilong rock o opera sa harap ng mga kasama mo ngayon." },
+            { category: "⚡ Daring", text: "Hayaang basahin nang malakas ng katabi mo ang huling tatlong messages mo sa Viber o Messenger." },
+            { category: "⚡ Daring", text: "Mag-order ng pinaka-kakaibang inumin o pagkain at ubusin ito nang walang reklamo." },
+            { category: "⚡ Daring", text: "Gumawa ng isang tula para sa taong pinaka-ayaw mo at basahin ito nang may emosyon." },
+            { category: "⚡ Daring", text: "Ipabasa sa lahat ang iyong huling ginawang memo o tala sa Notes app mo." },
+            { category: "⚡ Daring", text: "Mag-kunwaring ikaw ay isang online seller at ibenta ang iyong sapatos sa katabi mo sa loob ng dalawang minuto." },
+            { category: "⚡ Daring", text: "Hayaang ayusin ng mga kasama mo ang iyong buhok at panatilihin ito nang ganoon hanggang matapos ang laro." },
+            { category: "⚡ Daring", text: "Mag-send ng wave o 'hi' sa iyong pinakaunang ex sa Messenger ngayon din." },
+            { category: "⚡ Daring", text: "Gumawa ng 15 push-ups o 20 squats nang walang tigil sa harap ng lahat." },
+            { category: "⚡ Daring", text: "Hayaang makita ng lahat ang screen time report ng cellphone mo para sa linggong ito." },
+            { category: "⚡ Daring", text: "Magpanggap na isang pusa o aso at umakto ng ganoon sa loob ng isang minuto." },
+            { category: "⚡ Daring", text: "Sabihin ang pinaka-brutal na opinyon mo tungkol sa fashion sense ng taong nasa kaliwa mo." },
+            { category: "⚡ Daring", text: "I-reveal kung magkano ang eksaktong laman ng iyong e-wallet o bank account sa kasalukuyan." },
+            { category: "⚡ Daring", text: "Mag-sayaw nang walang tugtog sa loob ng 30 segundo sa gitna ng silid." },
+            { category: "⚡ Daring", text: "Tawagan ang iyong pinakamatalik na kaibigan at sabihing ikaw ay ikakasal na bukas, tapos tingnan ang reaksyon." },
+            { category: "⚡ Daring", text: "Ipakita sa lahat ang iyong search history sa YouTube mula ngayong araw." },
+            { category: "⚡ Daring", text: "Hayaang burahin ng katabi mo ang isang app sa iyong cellphone na pinipili niya." },
+            { category: "⚡ Daring", text: "Ipasilip sa taong nasa harap mo ang listahan ng mga naka-block sa iyong social media accounts." },
+            { category: "⚡ Daring", text: "Gumawa ng nakakatawang mukha at hayaan ang lahat na kumuha ng litrato nito para gawing sticker." },
+            { category: "⚡ Daring", text: "Uminom ng isang basong tubig na may hinalong kaunting asin o paminta nang diretso." },
+            { category: "⚡ Daring", text: "Mag-post ng isang nakakahiyang selfie sa iyong Instagram Story nang walang anumang caption sa loob ng isang oras." },
+            { category: "⚡ Daring", text: "Hayaan ang katabi mo na i-scroll ang iyong block list sa kahit anong platform." },
+            { category: "⚡ Daring", text: "I-recite ang alpabeto pabalik (mula Z hanggang A) sa loob ng 40 segundo." },
+            { category: "⚡ Daring", text: "Magpanggap na umiiyak at humingi ng tawad sa isang silya sa harap ng iyong mga kasama." },
+            { category: "⚡ Daring", text: "Ibahagi sa lahat kung anong brand o uri ng pabango ang gamit mo at hayaan silang amuyin ang leeg mo." },
+            { category: "⚡ Daring", text: "Mag-send ng text sa iyong boss o superior na nagsasabing 'Miss na kita' tapos sabihing wrong send agad." },
+            { category: "⚡ Daring", text: "Hayaang lagyan ka ng makeup o lipstick ng isang lalaki sa grupo nang nakapikit ang mga mata mo." },
+            { category: "⚡ Daring", text: "Ipasilip ang iyong cart sa Shopee o Lazada na naglalaman ng mga hindi mo pa binabayaran." },
+            { category: "⚡ Daring", text: "Mag-kunwaring ikaw ay isang flight attendant at ibigay ang safety instructions gamit ang mga gamit sa mesa." },
+            { category: "⚡ Daring", text: "I-unfollow ang isang random na celebrity na finofollow mo ngayon base sa pili ng grupo." },
+            { category: "⚡ Daring", text: "Gumawa ng isang commercial para sa isang imaginary na produkto na nagpapaputi ng kili-kili." },
+            { category: "⚡ Daring", text: "Hayaang palitan ng grupo ang iyong wallpaper sa cellphone ng kahit anong litrato na gusto nila." },
+            { category: "⚡ Daring", text: "Mag-salita gamit ang boses ng isang sanggol o cartoon character hanggang sa susunod mong turn." },
+            { category: "⚡ Daring", text: "Mag-send ng emoji ng puso sa huling taong nag-view ng story mo na hindi mo ka-close." },
+            { category: "⚡ Daring", text: "Ipabasa nang malakas ang iyong pinakahuling email na natanggap mula sa trabaho o eskwelahan." },
+            { category: "⚡ Daring", text: "Tumayo sa isang paa habang binibigkas ang iyong buong pangalan at address nang limang beses." },
+
+            // ==========================================
+            // 👁️ DEEP TRUTH (160-200)
+            // ==========================================
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalaking pagsisisi mo sa buhay na nais mong balikan at itama?" },
+            { category: "👁️ Deep Truth", text: "Kailan mo huling naramdaman na ikaw ay talagang nag-iisa sa kabila ng maraming tao?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalaking takot mo na pinaka-pilit mong itinatalikod sa araw-araw?" },
+            { category: "👁️ Deep Truth", text: "Kung may isang bagay na nais mong kalimutan nang lubusan, ano ang karanasang ito?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamahalagang katotohanan tungkol sa sarili mo na matagal mong itinanggi?" },
+            { category: "👁️ Deep Truth", text: "Sino ang taong pinaka-nakasakit sa'yo na hanggang ngayon ay hindi mo pa rin lubos na napapatawad?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalaking sakripisyo na ginawa mo para sa kaligayahan ng ibang tao?" },
+            { category: "👁️ Deep Truth", text: "Kailan ang huling beses na umiyak ka dahil sa labis na pagod o bigat ng nararamdaman?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalaking kasinungalingan na pinaniniwalaan mo pa rin tungkol sa iyong sarili?" },
+            { category: "👁️ Deep Truth", text: "Kung alam mong mawawala ka na bukas, ano ang huling mensahe na iiwan mo sa mundo?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinaka-madilim na yugto ng iyong buhay na nagpabago sa pananaw mo ngayon?" },
+            { category: "👁️ Deep Truth", text: "May nagawa ka bang desisyon noon na alam mong nakasira sa buhay ng ibang tao?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalaking pangarap mo na binitiwan mo na dahil sa reyalidad ng buhay?" },
+            { category: "👁️ Deep Truth", text: "Sino sa buhay mo ngayon ang pinaka-kinatatakutan mong mawala nang tuluyan?" },
+            { category: "👁️ Deep Truth", text: "Ano ang isang lihim na hindi mo pa kailanman naibahagi sa iyong mga magulang o pamilya?" },
+            { category: "👁️ Deep Truth", text: "Kailan mo naramdaman na hindi ka sapat para sa isang taong ibinigay mo ang lahat?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalaking maskara na isinusuot mo tuwing kaharap mo ang ibang tao?" },
+            { category: "👁️ Deep Truth", text: "Kung papipiliin ka sa pagitan ng kapayapaan ng isip o labis na kayamanan, ano ang totoo mong pipiliin?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakahuling bagay na nagparamdam sa'yo ng tunay na kapanatagan o inner peace?" },
+            { category: "👁️ Deep Truth", text: "May pagkakataon ba na naramdaman mong ikaw ang naging toxic sa buhay ng iba?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamahirap na paalam na kinailangan mong sabihin sa isang tao?" },
+            { category: "👁️ Deep Truth", text: "Kung may isang tao sa nakaraan mo na nais mong pasalamatan palihim, sino ito at bakit?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalaking insecurities mo kapag tinitingnan mo ang sarili mo sa salamin?" },
+            { category: "👁️ Deep Truth", text: "Kailan mo napatunayan sa sarili mo na ikaw ay mas matatag kaysa sa iniisip ng iba?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalalang heartbreak na hindi mo inaasahang malalagpasan mo?" },
+            { category: "👁️ Deep Truth", text: "Kung bibigyan ka ng isang pagkakataong humingi ng tawad sa isang tao nang walang paghuhusga, sino ito?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakadakilang aral na iniwan sa'yo ng isang kabiguang naranasan mo?" },
+            { category: "👁️ Deep Truth", text: "Sino ang taong nagpabago ng takbo ng buhay mo nang hindi niya sinasadya?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamatagal na panahong kinailangan mo para lang makabuo muli ng tiwala sa iba?" },
+            { category: "👁️ Deep Truth", text: "Kailan mo huling naramdaman na talagang proud ka sa kung sino ka na ngayon?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalaking bagay na natutunan mo tungkol sa pag-ibig matapos masaktan?" },
+            { category: "👁️ Deep Truth", text: "May bahagi ba ng pagkatao mo na binago mo para lang magustuhan o matanggap ng iba?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamatinding laban na kinakaharap mo ngayon na walang nakakaalam kundi ikaw lang?" },
+            { category: "👁️ Deep Truth", text: "Kung may isang katangian ka na nais mong mawala sa ugali mo ngayon, ano ito?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamalaking pasasalamat na hindi mo pa naibibigkas nang malakas sa taong karapat-dapat?" },
+            { category: "👁️ Deep Truth", text: "Kailan mo napagtanto na hindi lahat ng kaibigan mo ay mananatili sa tabi mo habambuhay?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamahalagang bagay na nagbibigay sa'yo ng rason para gumising tuwing umaga?" },
+            { category: "👁️ Deep Truth", text: "May pagkakataon ba na naisip mong sumuko na lang ngunit may isang bagay na nagpatuloy sa'yo?" },
+            { category: "👁️ Deep Truth", text: "Ano ang pinakamagandang bersyon ng sarili mo na nais mong makilala paglipas ng panahon?" },
+            { category: "👁️ Deep Truth", text: "Kung tatanungin mo ang sarili mo ngayon: Masaya ka ba talaga sa kung nasaan ka sa buhay?" }
+        ];
+
+        // Randomly selections a prompt out of the 200 items inside the array
+        const randomSelection = database[Math.floor(Math.random() * database.length)];
+        
+        // Updates the UI text elements accordingly
+        document.getElementById("category").innerText = randomSelection.category;
+        document.getElementById("question").innerText = randomSelection.text;
+    </script>
+</body>
+</html>
